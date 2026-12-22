@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regabait — Unity 6 &amp; C# Platformer | Test_Game</title>
+  <meta
+    name="description"
+    content="Play and follow Regabait (Test_Game), a Unity 6 and C# platformer featuring a classic Mario-style HUD, star pickups, instant respawns, and WebGL browser hosting."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">R!</span>
+        <span>Regabait</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#play">Play</a>
+        <a href="#gameplay">Controls &amp; HUD</a>
+        <a href="#webgl-deploy">WebGL Export</a>
+        <a href="#team">Team</a>
+      </nav>
+
+      <a
+        href="https://github.com/kovsuny300-rgb/Test_Game"
+        class="btn btn-secondary btn-sm"
+        id="nav-github-link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub Repo
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Unity 6 (6000.7) &bull; C# &bull; World 1-1</p>
+          <h1>Regabait</h1>
+          <p class="hero-lead">
+            A Unity &amp; C# platformer combining crisp character movement, collectible stars,
+            instant out-of-bounds respawn, and a classic fast-ticking arcade HUD.
+          </p>
+          <div class="hero-actions">
+            <a href="#play" class="btn btn-primary" id="hero-play-btn">Open Game Stage</a>
+            <a href="#webgl-deploy" class="btn btn-secondary" id="hero-deploy-btn">Export WebGL Build</a>
+          </div>
+        </div>
+
+        <aside class="spec-strip" aria-label="Technical specifications">
+          <div class="spec-item">
+            <span class="spec-label">Engine</span>
+            <span class="spec-value">Unity 6000.7.1f1</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Language</span>
+            <span class="spec-value">C# (.NET)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Pipeline</span>
+            <span class="spec-value">URP + Cinemachine</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Scene</span>
+            <span class="spec-value">GetStarted_Scene</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="stage-section" id="play" aria-label="Playable game stage">
+      <div class="container">
+        <div class="stage-shell" id="game-stage-shell">
+          <div class="hud-bar" aria-live="polite">
+            <div class="hud-metric">
+              <span class="hud-label">Regabait</span>
+              <span class="hud-value" id="hud-score">000000</span>
+            </div>
+            <div class="hud-metric">
+              <span class="hud-label">Stars</span>
+              <span class="hud-value hud-value--gold" id="hud-stars">★ 00 / 05</span>
+            </div>
+            <div class="hud-metric">
+              <span class="hud-label">Deaths</span>
+              <span class="hud-value hud-value--red" id="hud-deaths">000</span>
+            </div>
+            <div class="hud-metric">
+              <span class="hud-label">World</span>
+              <span class="hud-value" id="hud-world">1-1</span>
+            </div>
+            <div class="hud-metric">
+              <span class="hud-label">Time</span>
+              <span class="hud-value" id="hud-time">300</span>
+            </div>
+          </div>
+
+          <div class="stage-viewport" id="stage-viewport">
+            <div class="hud-banner" id="hud-banner" hidden>WORLD 1-1</div>
+
+            <canvas
+              id="game-canvas"
+              class="game-canvas"
+              width="960"
+              height="540"
+              tabindex="0"
+              aria-label="Playable Regabait World 1-1 browser preview"
+            ></canvas>
+
+            <iframe
+              id="webgl-frame"
+              class="webgl-frame"
+              title="Regabait Unity WebGL Build"
+              allow="autoplay; fullscreen"
+              hidden
+            ></iframe>
+
+            <div class="touch-controls" id="touch-controls" hidden>
+              <div class="touch-group">
+                <button type="button" class="touch-btn" id="touch-left" aria-label="Move Left">&#9664;</button>
+                <button type="button" class="touch-btn" id="touch-right" aria-label="Move Right">&#9654;</button>
+              </div>
+              <div class="touch-group">
+                <button type="button" class="touch-btn" id="touch-restart" aria-label="Restart">R</button>
+                <button type="button" class="touch-btn" id="touch-jump" aria-label="Jump">JUMP</button>
+              </div>
+            </div>
+
+            <div class="stage-overlay" id="stage-overlay">
+              <div class="stage-status" id="stage-status">
+                <span class="status-dot" id="stage-status-dot" aria-hidden="true"></span>
+                <span id="stage-status-text">Playable Browser Preview Ready</span>
+              </div>
+              <h2 id="stage-heading">Play Regabait — World 1-1</h2>
+              <p id="stage-description">
+                Collect all 5 stars and reach the exit door—watch out for splitting floors,
+                pop-up spikes, a sneaky Kaizo block, and a runaway goal! Use
+                <strong>A / D</strong> (or Arrow Keys) + <strong>Space</strong> to jump.
+              </p>
+              <div class="stage-actions">
+                <button type="button" class="btn btn-primary" id="btn-play-preview">
+                  Play Now (World 1-1)
+                </button>
+                <button type="button" class="btn btn-dark" id="btn-launch-game" hidden>
+                  Launch Unity WebGL Build
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-footer">
+            <span id="stage-footer-note">Controls: <code>A / D</code> Move &bull; <code>Space</code> Jump &bull; <code>R</code> Restart</span>
+            <div class="stage-toolbar">
+              <button type="button" class="btn btn-dark btn-sm" id="btn-restart-game">
+                Restart (R)
+              </button>
+              <button type="button" class="btn btn-dark btn-sm" id="btn-toggle-sound">
+                Sound: ON
+              </button>
+              <button type="button" class="btn btn-dark btn-sm" id="btn-fullscreen">
+                Fullscreen
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="gameplay">
+      <div class="container">
+        <div class="section-header">
+          <h2>Controls &amp; Core Mechanics</h2>
+          <p>
+            Built on Unity's Input System, Cinemachine camera tracking, and the custom
+            <code>RegabaitHUD.cs</code> score and timer controller.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3>Player Controls</h3>
+            <ul class="controls-list">
+              <li>
+                <span class="control-desc">Move Character</span>
+                <span class="key-group">
+                  <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+                </span>
+              </li>
+              <li>
+                <span class="control-desc">Jump</span>
+                <span class="key-group"><kbd>Space</kbd></span>
+              </li>
+              <li>
+                <span class="control-desc">Sprint</span>
+                <span class="key-group"><kbd>Shift</kbd></span>
+              </li>
+              <li>
+                <span class="control-desc">Rotate Camera</span>
+                <span class="key-group"><kbd>Mouse</kbd></span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>Implemented Systems</h3>
+            <ul class="feature-list">
+              <li>
+                <span class="feature-title">Classic Arcade HUD (<code>RegabaitHUD.cs</code>)</span>
+                <span class="feature-desc">
+                  Tracks score (+200 pts per star), star totals, World 1-1 intro, fast 2.5&times;
+                  countdown timer, Course Clear, and Time Up banners.
+                </span>
+              </li>
+              <li>
+                <span class="feature-title">Event-Driven Star Pickups (<code>Pickup.cs</code>)</span>
+                <span class="feature-desc">
+                  Rotating, bobbing collectibles fire <code>Pickup.Collected</code> with VFX bursts
+                  and audio feedback.
+                </span>
+              </li>
+              <li>
+                <span class="feature-title">Instant Fall Respawn (<code>RespawnPlayer.cs</code>)</span>
+                <span class="feature-desc">
+                  Detects out-of-bounds falls below <code>yThreshold</code> and resets TimmyRobot
+                  and the Cinemachine camera with SFX.
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="webgl-deploy">
+      <div class="container">
+        <div class="section-header">
+          <h2>Publishing a Playable Unity WebGL Build</h2>
+          <p>
+            GitHub Actions automatically deploys everything inside <code>docs/</code> whenever you
+            push to <code>main</code>.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3>Configure WebGL in Unity 6</h3>
+            <p>
+              Open <strong>File &rarr; Build Profiles &rarr; Web</strong>, add
+              <code>GetStarted_Scene</code>, and enable <strong>Decompression Fallback</strong> in
+              <em>Player Settings &rarr; Publishing Settings</em>.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3>Export to <code>docs/game/</code></h3>
+            <p>
+              Click <strong>Build</strong> and choose the <code>docs/game/</code> folder inside your
+              local <code>Test_Game</code> repo so Unity outputs <code>docs/game/index.html</code>
+              and <code>docs/game/Build/</code>.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h3>Commit &amp; Push to <code>main</code></h3>
+            <p>
+              Push the build to GitHub. The Pages workflow publishes automatically, and this page
+              will switch to a live <strong>Launch WebGL Game</strong> button.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="team">
+      <div class="container">
+        <div class="section-header">
+          <h2>Project Team</h2>
+          <p>Built by the Regabait development, UI, and presentation team.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>GitHub</th>
+                <th>Role</th>
+                <th>Focus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/kovsuny300-rgb" target="_blank" rel="noopener noreferrer">@kovsuny300-rgb</a></td>
+                <td>Project Lead &amp; Backend</td>
+                <td>Unity C# Gameplay &amp; Architecture</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/savuthang" target="_blank" rel="noopener noreferrer">@savuthang</a></td>
+                <td>UI Team</td>
+                <td>HUD, Menus, Scenes &amp; Visuals</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/chethasangvathvattanacung-dotcom" target="_blank" rel="noopener noreferrer">@chethasangvathvattanacung-dotcom</a></td>
+                <td>UI Team</td>
+                <td>HUD, Menus, Scenes &amp; Visuals</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/sereyvatanak1688-cmd" target="_blank" rel="noopener noreferrer">@sereyvatanak1688-cmd</a></td>
+                <td>Slide Creator</td>
+                <td>Presentation &amp; Showcase Slides</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/syyyy-06" target="_blank" rel="noopener noreferrer">@syyyy-06</a></td>
+                <td>Slide Creator</td>
+                <td>Presentation &amp; Showcase Slides</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Regabait &bull; Unity 6 &amp; C# Project</span>
+      <div class="footer-links">
+        <a href="https://github.com/kovsuny300-rgb/Test_Game" target="_blank" rel="noopener noreferrer">Test_Game Repo</a>
+        <a href="https://github.com/kovsuny300-rgb/NewRepo/issues" target="_blank" rel="noopener noreferrer">Issue Roadmap</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
