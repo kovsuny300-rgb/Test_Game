@@ -93,6 +93,10 @@
               <span class="hud-value hud-value--gold" id="hud-stars">★ 00 / 05</span>
             </div>
             <div class="hud-metric">
+              <span class="hud-label">Deaths</span>
+              <span class="hud-value hud-value--red" id="hud-deaths">000</span>
+            </div>
+            <div class="hud-metric">
               <span class="hud-label">World</span>
               <span class="hud-value" id="hud-world">1-1</span>
             </div>
@@ -105,6 +109,15 @@
           <div class="stage-viewport" id="stage-viewport">
             <div class="hud-banner" id="hud-banner" hidden>WORLD 1-1</div>
 
+            <canvas
+              id="game-canvas"
+              class="game-canvas"
+              width="960"
+              height="540"
+              tabindex="0"
+              aria-label="Playable Regabait World 1-1 browser preview"
+            ></canvas>
+
             <iframe
               id="webgl-frame"
               class="webgl-frame"
@@ -113,33 +126,48 @@
               hidden
             ></iframe>
 
+            <div class="touch-controls" id="touch-controls" hidden>
+              <div class="touch-group">
+                <button type="button" class="touch-btn" id="touch-left" aria-label="Move Left">&#9664;</button>
+                <button type="button" class="touch-btn" id="touch-right" aria-label="Move Right">&#9654;</button>
+              </div>
+              <div class="touch-group">
+                <button type="button" class="touch-btn" id="touch-restart" aria-label="Restart">R</button>
+                <button type="button" class="touch-btn" id="touch-jump" aria-label="Jump">JUMP</button>
+              </div>
+            </div>
+
             <div class="stage-overlay" id="stage-overlay">
               <div class="stage-status" id="stage-status">
                 <span class="status-dot" id="stage-status-dot" aria-hidden="true"></span>
-                <span id="stage-status-text">Checking for Unity WebGL build...</span>
+                <span id="stage-status-text">Playable Browser Preview Ready</span>
               </div>
-              <h2 id="stage-heading">WebGL Stage Ready</h2>
+              <h2 id="stage-heading">Play Regabait — World 1-1</h2>
               <p id="stage-description">
-                Export your Unity WebGL build into <code>docs/game/</code> and push to
-                <code>main</code> to launch Regabait right inside this viewport.
+                Collect all 5 stars and reach the exit door—watch out for splitting floors,
+                pop-up spikes, a sneaky Kaizo block, and a runaway goal! Use
+                <strong>A / D</strong> (or Arrow Keys) + <strong>Space</strong> to jump.
               </p>
               <div class="stage-actions">
-                <button type="button" class="btn btn-primary" id="btn-launch-game" hidden>
-                  Launch WebGL Game
+                <button type="button" class="btn btn-primary" id="btn-play-preview">
+                  Play Now (World 1-1)
                 </button>
-                <button type="button" class="btn btn-primary" id="btn-demo-star">
-                  Test HUD: Collect Star (+200)
-                </button>
-                <button type="button" class="btn btn-dark" id="btn-demo-reset">
-                  Reset HUD
+                <button type="button" class="btn btn-dark" id="btn-launch-game" hidden>
+                  Launch Unity WebGL Build
                 </button>
               </div>
             </div>
           </div>
 
           <div class="stage-footer">
-            <span>WebGL mount path: <code>docs/game/index.html</code></span>
+            <span id="stage-footer-note">Controls: <code>A / D</code> Move &bull; <code>Space</code> Jump &bull; <code>R</code> Restart</span>
             <div class="stage-toolbar">
+              <button type="button" class="btn btn-dark btn-sm" id="btn-restart-game">
+                Restart (R)
+              </button>
+              <button type="button" class="btn btn-dark btn-sm" id="btn-toggle-sound">
+                Sound: ON
+              </button>
               <button type="button" class="btn btn-dark btn-sm" id="btn-fullscreen">
                 Fullscreen
               </button>
